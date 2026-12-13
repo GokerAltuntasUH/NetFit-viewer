@@ -6,7 +6,21 @@
   const canvas = get("canvas"), error = get("error");
   const exportButton = get("export");
   let currentPlan;
-  const format = new Intl.NumberFormat("en", {maximumFractionDigits:2});
+  const format = new Intl.NumberFormat("tr-TR", {maximumFractionDigits:2});
+
+  // Keep the shared page controls in Turkish only while Viewer 5 is active.
+  const viewer = document.getElementById("viewer-select");
+  const sharedLabels = Array.from(document.querySelectorAll("[data-tr]"),
+    element => ({element, english:element.textContent}));
+  function updateLanguage() {
+    const turkish = viewer.value === "ramp";
+    document.documentElement.lang = turkish ? "tr" : "en";
+    for (const {element, english} of sharedLabels) {
+      element.textContent = turkish ? element.dataset.tr : english;
+    }
+  }
+  viewer.addEventListener("change", updateLanguage);
+  updateLanguage();
 
   function render({bounds, dimensions:d, segments}) {
     canvas.setAttribute("viewBox", [bounds.xMin, bounds.yMin, d.overallWidth, d.overallDepth].join(" "));
@@ -26,7 +40,7 @@
     });
     canvas.replaceChildren(...lines);
     const lengths = {width:d.overallWidth, depth:d.overallDepth, d:d.groupDepth,
-      w:d.horizontalProjection, r:d.rampWidth, a:d.rampOffsetX};
+      w:d.horizontalProjection, r:d.rampWidth};
     for (const [id, length] of Object.entries(lengths)) {
       get(id).textContent = format.format(length) + " cm";
     }
@@ -46,7 +60,7 @@
       if (!(e instanceof RangeError)) throw e;
       currentPlan = null;
       exportButton.disabled = true;
-      error.textContent = "Use S > 0, L > 5 \u00d7 S and O \u2265 0. Showing the last valid plan.";
+      error.textContent = "Basamak geni\u015fli\u011fi s\u0131f\u0131rdan, rampa uzunlu\u011fu ise basamak geni\u015fli\u011finin be\u015f kat\u0131ndan b\u00fcy\u00fck olmal\u0131d\u0131r. Sahanl\u0131k geni\u015fli\u011fi negatif olamaz. Son ge\u00e7erli plan g\u00f6steriliyor.";
       error.hidden = false;
       return;
     }
