@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Four focused viewers for graph observations, actions, and Q-learning.">
+  <meta name="description" content="Explore graph observations, actions, Q-learning and parametric geometry.">
   <title>NetFit Viewer</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./graph.js" defer></script>
@@ -13,6 +13,9 @@
   <script src="./actions-view.js" defer></script>
   <script src="./maze-core.js" defer></script>
   <script src="./maze-view.js" defer></script>
+  <script src="./ramp-core.js" defer></script>
+  <script src="./ramp-dxf.js" defer></script>
+  <script src="./ramp-view.js" defer></script>
 </head>
 <body>
   <main class="workspace">
@@ -25,11 +28,12 @@
     <section class="viewer-controls" aria-label="Viewer selection">
       <div class="select-field">
         <label for="viewer-select">Choose a viewer</label>
-        <select id="viewer-select" aria-controls="viewer-observations viewer-actions viewer-ghosts viewer-maze">
+        <select id="viewer-select" aria-controls="viewer-observations viewer-actions viewer-ghosts viewer-maze viewer-ramp">
           <option value="observations">Viewer: 1</option>
           <option value="actions">Viewer: 2</option>
           <option value="ghosts">Viewer: 3</option>
           <option value="maze">Viewer: 4 - MazeViewer</option>
+          <option value="ramp">Viewer: 5 - Ramp and staircase</option>
         </select>
       </div>
       <span class="status" id="view-status">Interactive viewer</span>
@@ -216,6 +220,44 @@
           </aside>
         </div>
       </section>
+      <section id="viewer-ramp" class="viewer-panel" aria-labelledby="ramp-title" hidden>
+        <div class="observation-heading">
+          <div><p class="eyebrow">Viewer: 5</p><h2 id="ramp-title">Ramp and staircase</h2>
+            <p>Two mirrored ramp segments and 20 stair surfaces in four groups of five.</p>
+          </div>
+          <button type="button" id="ramp-reset">Reset defaults</button>
+        </div>
+        <div class="load-row ramp-inputs">
+          <div><label for="ramp-s">Stair surface width S (cm)</label><input id="ramp-s" type="number" step="any" min="0" required></div>
+          <div><label for="ramp-l">Length per diagonal L (cm)</label><input id="ramp-l" type="number" step="any" min="0" required></div>
+          <div><label for="ramp-o">Offset per side O (cm)</label><input id="ramp-o" type="number" step="any" min="0" required></div>
+        </div>
+        <div id="ramp-error" class="error" role="alert" hidden></div>
+        <div class="observation-layout">
+          <div class="canvas-wrap ramp-plan">
+            <svg id="ramp-canvas" role="img" aria-label="Proportional plan of the mirrored ramps and stairs" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="legend">
+              <span><i class="ramp-key"></i>Ramp edges and extensions</span>
+              <span><i></i>Stairs and boundary</span>
+              <span><i class="ramp-dash"></i>Stairs inside ramp</span>
+            </div>
+          </div>
+          <aside class="inspector ramp-report">
+            <h3>Derived dimensions</h3>
+            <dl class="feature-grid" aria-live="polite">
+              <dt>Overall width</dt><dd id="ramp-width"></dd>
+              <dt>Overall depth</dt><dd id="ramp-depth"></dd>
+              <dt>Group depth D</dt><dd id="ramp-d"></dd>
+              <dt>Projection W</dt><dd id="ramp-w"></dd>
+              <dt>Ramp angle &theta;</dt><dd id="ramp-angle"></dd>
+              <dt>Ramp width R</dt><dd id="ramp-r"></dd>
+              <dt>Horizontal offset A</dt><dd id="ramp-a"></dd>
+            </dl>
+            <button type="button" class="primary" id="ramp-export" aria-describedby="ramp-export-info" disabled>Export DXF</button>
+            <p class="inspector-note" id="ramp-export-info">Editable lines at 1:1 scale in centimetres. You can convert the DXF to DWG separately.</p>
+          </aside>
+        </div>
+      </section>
     </div>
     <dialog id="neighbourhood-dialog" aria-labelledby="dialog-title">
       <div class="dialog-heading"><div><p class="eyebrow">INCOMING NEIGHBOURHOOD</p><h2 id="dialog-title"></h2></div><button id="close-dialog" type="button" autofocus>Close</button></div>
@@ -224,7 +266,7 @@
       <p id="dialog-empty" hidden>No incoming messages under these settings.</p>
       <p class="teaching-note">Only road nodes appear in this neighbourhood. Building footprints provide spatial context but send no messages.</p>
     </dialog>
-    <footer>Four focused views for exploring graphs, actions, and learning.</footer>
+    <footer>Five views for exploring graphs, actions, learning and geometry.</footer>
     <noscript><p>Enable JavaScript to switch between viewers.</p></noscript>
   </main>
 </body>

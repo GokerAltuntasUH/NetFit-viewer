@@ -8,6 +8,7 @@
     alpha:0.1,gamma:0.9,epsilonStart:1,epsilonMin:0.01,epsilonDecay:0.99,maxSteps:100};
 
   // MT19937 and the legacy NumPy RandomState sampling rules. Local state only.
+  // See THIRD_PARTY_NOTICES.md for MT19937 and RandomKit credits and terms.
   class RandomState {
     constructor(seed) {
       this.words = new Uint32Array(624); this.words[0] = seed >>> 0; this.index = 624;

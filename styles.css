@@ -114,3 +114,20 @@ summary { cursor:pointer; font-weight:600; color:#24485e; }
 .maze-settings input.maze-gamma { color:#b42353; border-color:#b42353; background:#fff2f5; }
 .maze-settings label { margin:14px 0 6px; }
 @media(max-width:900px) { .maze-layout .inspector { order:-1; }.maze-settings { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }.maze-settings h3,.maze-settings button,.maze-settings p { grid-column:1/-1; }.maze-settings label { align-self:center; margin:0; } }
+
+/* Viewer: 5: ramp and staircase */
+.ramp-inputs > div { flex:1 1 190px; min-width:0; }
+.ramp-inputs input { width:100%; font:inherit; padding:9px 12px; color:inherit; border:1px solid #b9c8d2; border-radius:6px; }
+#ramp-error { margin-top:12px; }
+.ramp-plan { display:flex; flex-direction:column; background:white; }
+#ramp-canvas { display:block; margin:auto; width:94%; height:auto; max-height:65vh; overflow:visible; margin-block:24px; }
+#ramp-canvas line { vector-effect:non-scaling-stroke; stroke:#344d5e; stroke-width:1.3; }
+#ramp-canvas .ramp_edge, #ramp-canvas .ramp_extension { stroke:#087f8c; stroke-width:2.2; }
+#ramp-canvas .dashed { stroke:#697f8e; stroke-dasharray:6 4; }
+.ramp-plan .legend { margin-top:auto; background:#f8fafb; }
+.ramp-plan .legend i { width:24px; height:0; border-radius:0; background:none; border-top:2px solid #344d5e; }
+.ramp-plan .legend .ramp-key { border-color:#087f8c; }
+.ramp-plan .legend .ramp-dash { border-top:2px dashed #697f8e; }
+.ramp-report h3 { margin-top:0; }
+.ramp-report .feature-grid { grid-template-columns:1fr auto; margin-bottom:0; gap:14px 6px; overflow-wrap:anywhere; }
+.ramp-report dd:nth-of-type(-n+2) { color:#174c69; font-weight:700; }

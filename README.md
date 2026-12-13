@@ -1,10 +1,24 @@
 # NetFit Viewer
 
-A static browser interface for a graph attention workshop, with a dropdown selecting four focused viewers.
+A static browser interface for a graph attention workshop, with a dropdown selecting five focused viewers.
+
+## Licence and scope
+
+NetFit Viewer is released under the [MIT Licence](LICENSE). It covers the project's code, documentation, examples and tests in this repository, including all five viewers. Viewer 4's independent tabular Q-learning implementation and Viewer 5's parametric ramp-and-staircase algorithm and DXF exporter are included in full.
+
+**The original NetFit research solution and its training algorithms are excluded.** They are separate works, are not distributed in this repository and are not licensed by this release. This distinction places no additional restrictions on the MIT-licensed viewer code.
+
+Keep the copyright and permission notice in copies or substantial portions of the software. Third-party material remains subject to the terms in [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## AI notice
 
 NetFit Viewer was generated using OpenAI models. AI was used to generate and refine the application code and documentation under the project author's direction.
+
+## Dependencies and attribution
+
+The browser app uses local JavaScript, HTML, CSS and system fonts. The DXF exporter writes the file directly. It includes no Autodesk software, CAD library or DWG converter.
+
+MazeViewer implements MT19937 sampling locally. See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream credits and terms. Node.js runs the tests with its built-in modules. Python and NumPy are only needed to regenerate the maze test data.
 
 ## Viewer: 1 - graph observations
 
@@ -54,6 +68,18 @@ Select **Viewer: 4 - MazeViewer**, or open `index.html#maze`. This ports the not
 - Defaults match the notebook: alpha 0.1, gamma 0.9, epsilon 1.0 with decay 0.99 and minimum 0.01. The local MT19937 generator follows NumPy RandomState sampling for repeatable agent decisions. Switching viewers preserves the maze session. The road-graph viewers keep their own independent state.
 - MazeViewer uses its built-in maze; road-scenario JSON import belongs to Viewers 1-3. No Python, notebook connection, build or network request is required.
 
+## Viewer: 5 - Ramp and staircase
+
+Open `index.html#ramp` or select **Viewer: 5 - Ramp and staircase**. Edit stair surface width S (30 cm), length per diagonal L (1250 cm) and offset per side O (150 cm). Use S > 0, L > 5S and O >= 0. Invalid edits leave the last valid plan and dimensions visible. **Reset defaults** restores the starting values.
+
+The plan fits the available space at a uniform scale. Changing O extends both sides while preserving the diagonal geometry. Dashed lines show stair portions within the ramp footprints. Hover over a stair segment to see its line names. The angle is measured in plan.
+
+**Export DXF** downloads `netfit-ramp-staircase.dxf` locally. The browser writes ASCII DXF R2000 directly from the current valid plan. No external CAD software, account, library or network connection is required for export. Invalid edits disable the button until corrected.
+
+Each final segment becomes one editable model-space LINE on the RAMP, STAIRS or BOUNDARY layer. The file uses centimetres at 1:1 scale (`$INSUNITS = 5`), with Y increasing upwards from the lower edge. CONTINUOUS and DASHED are defined in the file. The dash pattern uses a 12 cm stroke and 8 cm gap, scaled down on short segments. For DWG, convert separately with a compatible converter and retain centimetres with scale factor 1.
+
+Run `node tests/ramp-core.test.cjs` to check dimensions, symmetry, clipping, overlap removal, the open turn and input validation. Run `node tests/ramp-dxf.test.cjs` to check the exported units, coordinates, layers and line types.
+
 ## Files
 
 - `index.html`, `styles.css`, `app.js`: interface, graph rendering, and node inspection.
@@ -61,6 +87,8 @@ Select **Viewer: 4 - MazeViewer**, or open `index.html#maze`. This ports the not
 - `actions-core.js`: pure clipping, scoring, unit-step movement, undo, and reset.
 - `actions-view.js`: shared movement interface with separate Viewer: 2 and Viewer: 3 sessions; ghost-edge rendering is exclusive to Viewer: 3.
 - `maze-core.js`, `maze-view.js`: isolated Q-learning logic, deterministic RNG, maze controls and linked equations.
+- `ramp-core.js`, `ramp-view.js`: supplied Step 10 geometry adapted for offline scripts, with separate SVG rendering and controls.
+- `ramp-dxf.js`: dependency-free DXF writer for Viewer 5.
 - `example.js`: built-in workshop-generator scene; embedded so opening local files works without fetching JSON.
 - `tests/graph.test.cjs`: dependency-free geometry/graph checks; run `node tests/graph.test.cjs`.
 - `tests/app.test.cjs`: isolated DOM test double for control and import behaviour; run `node tests/app.test.cjs`. This does not replace a visual browser check.
@@ -69,6 +97,6 @@ Additional checks: `node tests/actions-core.test.cjs` compares 66 scores against
 
 ## Static hosting
 
-All assets use relative paths and are suitable for a GitHub Pages project site. Keep `index.html`, `styles.css`, `graph.js`, `example.js`, `app.js`, `actions-core.js`, `actions-view.js`, `maze-core.js`, and `maze-view.js` together in the published directory. No server-side runtime or build step is required. The built-in example also works when opening `index.html` locally.
+All assets use relative paths and are suitable for a GitHub Pages project site. Keep `index.html`, `styles.css`, all top-level JavaScript files, `LICENSE` and `THIRD_PARTY_NOTICES.md` together in the published directory. No server-side runtime or build step is required. The built-in example also works when opening `index.html` locally.
 
 Maze checks: `node tests/maze-core.test.cjs` compares a full seeded training run against NumPy fixtures and checks updates/settings/color links. `node tests/maze-view.test.cjs` checks the fourth viewer, controls, keyboard scope, equations and session isolation.
